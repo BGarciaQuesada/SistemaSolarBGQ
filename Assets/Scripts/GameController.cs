@@ -48,6 +48,7 @@ public class GameController : MonoBehaviour
             showAnswerCoroutine = StartCoroutine(ShowAnswerAndNext(2f, false));
         }
 
+        // UpdateUI se tiene que llamar igualmente para actualizar el temporizador
         UpdateUI();
     }
 
@@ -128,6 +129,7 @@ public class GameController : MonoBehaviour
     System.Collections.IEnumerator ShowAnswerAndNext(float delaySeconds, bool gavePoint)
     {
         isShowingAnswer = true;
+        UpdateUI();
 
         // Mostrar sprite correspondiente si está configurado
         if (planetResult != null)
