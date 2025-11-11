@@ -10,6 +10,10 @@ public class GameController : MonoBehaviour
     [SerializeField] private Image planetResult; // Imagen que se mostrará si falla el jugador
     private string targetPlanet;
     private int score = 0;
+    
+    [SerializeField] private AudioSource CorrectoDing;
+    [SerializeField] private AudioSource IncorrectoDing;
+    [SerializeField] private AudioSource GameOverDing;
 
     private List<string> searchOptions = new List<string>() {"Mercury","Venus","Earth","Mars","Jupiter",
         "Saturn","Uranus","Neptune"};
@@ -86,6 +90,7 @@ public class GameController : MonoBehaviour
 
         if (targetRecognized == targetPlanet)
         {
+            if (CorrectoDing) CorrectoDing.Play();
             // Acierto: sumar punto e ir al siguiente objetivo inmediatamente
             score++;
             // Cancelar cualquier coroutine pendiente de mostrar respuesta
@@ -128,6 +133,9 @@ public class GameController : MonoBehaviour
     
     System.Collections.IEnumerator ShowAnswerAndNext(float delaySeconds, bool gavePoint)
     {
+        // Tanto si ha fallado como si se le ha acabado el tiempo se llama a esta coroutine, asi que...
+        if (IncorrectoDing) IncorrectoDing.Play();
+
         isShowingAnswer = true;
         UpdateUI();
 
@@ -182,6 +190,7 @@ public class GameController : MonoBehaviour
 
     System.Collections.IEnumerator ReturnToMenuAfterDelay(float delay)
     {
+        if (GameOverDing) GameOverDing.Play();
         yield return new WaitForSeconds(delay);
         UnityEngine.SceneManagement.SceneManager.LoadScene("MenuScene");
     }
